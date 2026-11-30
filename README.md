@@ -15,4 +15,5 @@ Deploy the files in the repository root using GitHub Pages (HTTPS). On iPhone, o
 - Delete a training from its editor; the date becomes available for another training.
 - Bioimpedance: weight required; all other fields optional. One record per date; saving updates it.
 - Four swipeable graphs: exercise tonnage, body-composition metric, segmental fat, segmental muscle.
-- The muscle map is an illustrative workload map based on recorded working sets over the last 30 days, not a physiological measurement.
+- The front/back muscle map colors each group by its absolute effective working-set count over the last 7 days against that group’s intermediate-level target range. Primary muscle: 1 set; secondary muscles: 0.5 set. It is an illustrative workload map, not a physiological measurement.
+- Average workouts per week = saved workouts divided by elapsed observation weeks from the first saved workout through today; the first partial week is treated as one week to avoid unstable early averages.
