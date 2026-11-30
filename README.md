@@ -17,3 +17,6 @@ Deploy the files in the repository root using GitHub Pages (HTTPS). On iPhone, o
 - Four swipeable graphs: exercise tonnage, body-composition metric, segmental fat, segmental muscle.
 - The front/back muscle map colors each group by its absolute effective working-set count over the last 7 days against that group’s intermediate-level target range. Primary muscle: 1 set; secondary muscles: 0.5 set. It is an illustrative workload map, not a physiological measurement.
 - Average workouts per week = saved workouts divided by elapsed observation weeks from the first saved workout through today; the first partial week is treated as one week to avoid unstable early averages.
+
+
+Версия 7: нажатие на мышечную группу на карте открывает список упражнений, сначала целевые, затем вспомогательные. Выбор только одной группы; повторное нажатие снимает выделение. Каталог расширен, а для известных упражнений текущая классификация мышц имеет приоритет над сохранёнными старыми тегами, чтобы исторические записи считались по актуальной разметке. Вспомогательные мышцы учитываются как 0,5 подхода в объёме.

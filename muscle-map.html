@@ -684,30 +684,26 @@
       }
     ];
 
-    const selected = new Set();
+    let selected = null;
     const list = document.getElementById("muscle-list");
     const status = document.getElementById("status");
 
     function toggleMuscle(id) {
-      if (selected.has(id)) {
-        selected.delete(id);
-      } else {
-        selected.add(id);
-      }
-
+      selected = selected === id ? null : id;
       updateSelection();
+      if (window.parent !== window) window.parent.postMessage({ type: "training-lab-muscle-selected", id: selected }, "*");
     }
 
     function updateSelection() {
       document.querySelectorAll("[data-muscle]").forEach(element => {
-        const active = selected.has(element.dataset.muscle);
+        const active = selected === element.dataset.muscle;
 
         element.classList.toggle("is-selected", active);
         element.setAttribute("aria-pressed", String(active));
       });
 
       const names = muscles
-        .filter(muscle => selected.has(muscle.id))
+        .filter(muscle => selected === muscle.id)
         .map(muscle => muscle.name.toLowerCase());
 
       status.textContent = names.length
@@ -787,8 +783,9 @@
     });
 
     document.getElementById("reset").addEventListener("click", () => {
-      selected.clear();
+      selected = null;
       updateSelection();
+      if (window.parent !== window) window.parent.postMessage({ type: "training-lab-muscle-selected", id: null }, "*");
     });
 
     const loadColors = ["#aeb2b3", "#ffe0e4", "#f9c0ca", "#f49ba7", "#ed667b", "#ed2439"];
