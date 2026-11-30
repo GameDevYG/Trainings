@@ -1,5 +1,18 @@
-# Training Lab PWA — iPhone 15
+# Training Lab PWA — iPhone
 
-Upload all files to the root of a GitHub repository. Enable GitHub Pages from `main` / root. Open the HTTPS address in Safari on iPhone and choose Share → Add to Home Screen.
+Deploy the files in the repository root using GitHub Pages (HTTPS). On iPhone, open the site in Safari and use Share → Add to Home Screen.
 
-Data remains in IndexedDB `training-lab-db`, key `state`. Existing sessions are preserved when the app is updated on the same origin. Export JSON backups regularly. Import replaces local data after confirmation. Never change the IndexedDB name/key without a migration.
+## Data compatibility
+- The IndexedDB database remains `training-lab-db`, object store `app`, key `state`.
+- Existing training history and programs are retained when updating the same site origin.
+- Bioimpedance measurements are stored in the same exported JSON state under `biaRecords`.
+- Before updates, create a JSON backup. Import replaces the local dataset after confirmation.
+- Do not change the database name/store/key without a migration.
+- The service worker cache is versioned independently and does not delete IndexedDB.
+
+## Current features
+- One training record per calendar date; saving on an occupied date replaces that date's entry.
+- Delete a training from its editor; the date becomes available for another training.
+- Bioimpedance: weight required; all other fields optional. One record per date; saving updates it.
+- Four swipeable graphs: exercise tonnage, body-composition metric, segmental fat, segmental muscle.
+- The muscle map is an illustrative workload map based on recorded working sets over the last 30 days, not a physiological measurement.
