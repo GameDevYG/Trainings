@@ -1,16 +1,5 @@
-# Training Lab PWA
+# Training Lab PWA — iPhone 15
 
-## Публикация на GitHub Pages
-1. Создай репозиторий GitHub (лучше публичный для бесплатного GitHub Pages).
-2. Загрузи все файлы из архива в корень репозитория.
-3. Settings → Pages → Deploy from a branch → `main` / `root`.
-4. Открой опубликованный URL в Safari на iPhone → Поделиться → На экран Домой.
+Upload all files to the root of a GitHub repository. Enable GitHub Pages from `main` / root. Open the HTTPS address in Safari on iPhone and choose Share → Add to Home Screen.
 
-## Данные
-- Тренировки хранятся локально в IndexedDB браузера.
-- Экспорт JSON сохраняет базу целиком.
-- Импорт сейчас заменяет текущую базу; перед импортом сделай экспорт.
-- Отчёт для ИИ-тренера формируется отдельно в текстовом формате.
-
-## Важно
-Это первая рабочая версия (MVP). Перед реальным использованием проверь экспорт и импорт на тестовых данных. Не очищай данные Safari, не удаляй данные сайта и регулярно сохраняй JSON-бэкап. Изменение кода не должно менять имя IndexedDB (`training-lab-db`) или ключ хранилища (`state`) без миграции.
+Data remains in IndexedDB `training-lab-db`, key `state`. Existing sessions are preserved when the app is updated on the same origin. Export JSON backups regularly. Import replaces local data after confirmation. Never change the IndexedDB name/key without a migration.
