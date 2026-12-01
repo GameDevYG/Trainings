@@ -22,7 +22,7 @@
       box-sizing: border-box;
     }
 
-    html, body { width:100%; height:100%; overflow:hidden; overscroll-behavior:none; touch-action:none; }
+    html, body { width:100%; height:auto; min-height:0; overflow:visible; overscroll-behavior:auto; touch-action:pan-y; }
     body {
       margin: 0;
       padding: 0;
@@ -33,8 +33,9 @@
 
     .card {
       width: 100%;
-      height:100%;
-      overflow:hidden;
+      height:auto;
+      min-height:0;
+      overflow:visible;
       margin: 0;
       padding: 12px;
       background: var(--surface);
@@ -816,8 +817,18 @@
     window.addEventListener("message", event => {
       if (event.data?.type === "training-lab-muscle-load") applyLoad(event.data.counts || {}, event.data.targets || null);
     });
+    function reportMapHeight() {
+      if (window.parent === window) return;
+      const card = document.querySelector(".card");
+      const height = Math.ceil(Math.max(card?.scrollHeight || 0, document.documentElement.scrollHeight, document.body.scrollHeight));
+      window.parent.postMessage({ type: "training-lab-muscle-map-resize", height }, "*");
+    }
+    if (window.ResizeObserver) new ResizeObserver(reportMapHeight).observe(document.querySelector(".card"));
+    window.addEventListener("load", reportMapHeight);
+    window.addEventListener("resize", reportMapHeight);
     if (window.parent !== window) window.parent.postMessage({ type: "training-lab-muscle-map-ready" }, "*");
     applyLoad({});
+    requestAnimationFrame(reportMapHeight);
   </script>
 </body>
 </html>
